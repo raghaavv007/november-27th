@@ -1,0 +1,67 @@
+name: Spec / requirement change
+description: Propose a change, correction, or addition to a spec document
+title: "[Spec]: "
+labels: ["spec"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Spec location
+      description: File path and section heading (or a permalink to the lines)
+      placeholder: docs/enrollment.md, section 3.2
+    validations:
+      required: true
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Type of change
+      options:
+        - New requirement
+        - Change to existing requirement
+        - Clarification / ambiguity
+        - Error or contradiction
+        - Removal
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What the spec says today
+      description: Quote or summarize the current text. Write "nothing" if this is a gap.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed change
+      description: The wording or behavior you want instead
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why
+      description: The problem this solves, and who is affected
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Other spec sections, data model, APIs, or in-flight work this touches
+  - type: dropdown
+    id: security
+    attributes:
+      label: Security / privacy impact
+      description: Does this touch auth, roles, student or payment data, or data retention?
+      options:
+        - No impact
+        - Possible, needs review
+        - Yes (describe under Impact)
+    validations:
+      required: true
+  - type: textarea
+    id: open_questions
+    attributes:
+      label: Open questions
+      description: Decisions that must be made before this can be accepted

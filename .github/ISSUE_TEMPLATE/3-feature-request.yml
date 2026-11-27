@@ -1,0 +1,65 @@
+name: Feature request
+description: Propose a new capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can't the user do today, and who is the user? Describe the problem, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What you want built, at the level of behavior
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable statements that define done
+      placeholder: |
+        - [ ] Given ..., when ..., then ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What this deliberately does not include
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0 - Blocks launch or a committed date
+        - P1 - Needed this cycle
+        - P2 - Wanted, not urgent
+        - P3 - Nice to have
+    validations:
+      required: true
+  - type: dropdown
+    id: security
+    attributes:
+      label: Security / privacy impact
+      description: New data collected, new roles or permissions, new external integrations?
+      options:
+        - None
+        - Possible, needs review
+        - Yes (describe in Proposed solution)
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and related issues
+      placeholder: "Blocked by #12, relates to #34"

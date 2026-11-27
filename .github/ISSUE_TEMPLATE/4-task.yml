@@ -1,0 +1,50 @@
+name: Task / work item
+description: A scoped piece of work with a clear definition of done
+title: "[Task]: "
+labels: ["task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: The outcome, in one or two sentences
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why now, plus links to the spec section, parent issue, or design
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Concrete steps or deliverables
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: How a reviewer verifies it (tests, docs updated, deployed where)
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Estimate
+      options:
+        - S - under a day
+        - M - 1 to 3 days
+        - L - up to a week
+        - XL - should be split
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and dependencies
+      description: Blockers, migrations, security-sensitive areas touched, rollback plan if relevant
